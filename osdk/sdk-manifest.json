@@ -1,0 +1,94 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.com-junkawasaki-mado-v1",
+  "ontologyApiName": "comJunkawasakiMado",
+  "ontologySha256": "758982f6d0d60100ae1725ff675a97e7fdcb1146d7ed4f7c412176432123d8fc",
+  "ontologyMetadataSha256": "90caf4f774805050c79af2dab342beaa0180b195b2636ace652c74c1d1ffd09e",
+  "sdkTreeSha256": "59d8a4cfd265cdf3bcca422319c0f24f1fe6cba802ae1366ba67b00ad41e11f9",
+  "fileCount": 21,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "f60fbf13b36c91644d7560faf9bb40d84f008ee0fbb93abf3ce90e4543cc57ea"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "08a9d536a0b0c36d7044d1c2dc3072780c06a6b67043cf89281bd00b3b50b75e"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "74c3a2cded2c5d0f84acec74ffe1063f6eef3efd196ad12256b0c9adba40d1e1"
+    },
+    {
+      "path": "sdk/ontology/actions/attachVideoStream.ts",
+      "sha256": "d4a73e775de7b34b04e16d64d1f772ca7f88160f38b02cfd49a66164a4437f3b"
+    },
+    {
+      "path": "sdk/ontology/actions/deployServiceUnit.ts",
+      "sha256": "8b5547b4d28db7dc93123cff7f44e6b86dc9166d49e1ea2438dd8287ba69283c"
+    },
+    {
+      "path": "sdk/ontology/actions/initiateTlsHandshake.ts",
+      "sha256": "1860893da31bc8b8c3ed030a9e4569c76217baf13a71275e0c662d98099b341c"
+    },
+    {
+      "path": "sdk/ontology/actions/registerNodeEndpoint.ts",
+      "sha256": "9a093b94ec27dc35212afcd78d73ee8224b0983f7c42987a18555cd96baa6555"
+    },
+    {
+      "path": "sdk/ontology/actions/startKvmSession.ts",
+      "sha256": "930220d12e4dec33b99198f4eed289ef40bc347767701a0468dd291247fde2a7"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "8743b3d6c9a4e85400f0d80c20a680f964c073e9db58bddf4a092cadb21e8ea7"
+    },
+    {
+      "path": "sdk/ontology/objects/InputDevice.ts",
+      "sha256": "53fa79515f93a40f67f0f036691acd3328468b8359551ab8f3e4002f0396a00f"
+    },
+    {
+      "path": "sdk/ontology/objects/KvmSession.ts",
+      "sha256": "362f79a4c2b1227eb9d9e56fc339f8d6ed4b61dc9cf1ccd0e5a8ef8fe19fccbf"
+    },
+    {
+      "path": "sdk/ontology/objects/NodeEndpoint.ts",
+      "sha256": "e5958978ba5e82681b647d609112a1f58f30f031397bb13ca7f0931f710edfa7"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "4e3272996ffeae73e4c3162a7817e44030e513dd907d6e30eaa46d012527da38"
+    },
+    {
+      "path": "sdk/ontology/objects/SecurityHandshake.ts",
+      "sha256": "31d0b63582debbd1c369c1f3d34873888c11c0182ef767892a84db8e00104ce4"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "7a83918b2ebef374e69b28d5fc3768eaf1388ae66af4bd488fd641163f1f7190"
+    },
+    {
+      "path": "sdk/ontology/objects/ServiceUnit.ts",
+      "sha256": "9f83b0ad6f18877d6252cab3322822e14233d71dd40cbaca17e3f3d422727139"
+    },
+    {
+      "path": "sdk/ontology/objects/VideoStream.ts",
+      "sha256": "c58ef5920982672dae11f318a61e9b3cfab0b854994cb8bd9c7e96b0dad43126"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+; Pure Kotoba S-form Companion Ontology for com-junkawasaki/mado
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology com.junkawasaki.softkvmsharing.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "com-junkawasaki/mado")
+  (:iri-base "https://itonami.cloud/ns/soft-kvm-sharing#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :soft-kvm-sharing/KvmSession
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :soft-kvm-sharing/sessionId)
+    (:required [:soft-kvm-sharing/sessionId :soft-kvm-sharing/hostNodeId :soft-kvm-sharing/videoLatencyP99Ms :soft-kvm-sharing/inputLatencyP99Ms :soft-kvm-sharing/isActive :soft-kvm-sharing/startedAt :soft-kvm-sharing/nodeId])
+    (:invariant "A session must have at least one active NodeEndpoint before isActive can be true.")
+    (:meaning "Governs the state transitions of a KVM session from creation to termination."))
+
+  (class :soft-kvm-sharing/NodeEndpoint
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :soft-kvm-sharing/nodeId)
+    (:required [:soft-kvm-sharing/nodeId :soft-kvm-sharing/hostname :soft-kvm-sharing/osPlatform :soft-kvm-sharing/cpuUsageP99Percent :soft-kvm-sharing/memoryUsageP99Mb :soft-kvm-sharing/lastSeenAt])
+    (:invariant "videoLatencyP99Ms must remain below 50 and inputLatencyP99Ms must remain below 10.")
+    (:meaning "Enforces SLO constraints on video and input latency across the system."))
+
+  (class :soft-kvm-sharing/VideoStream
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :soft-kvm-sharing/streamId)
+    (:required [:soft-kvm-sharing/streamId :soft-kvm-sharing/codec :soft-kvm-sharing/frameRateFps :soft-kvm-sharing/resolutionWidth :soft-kvm-sharing/resolutionHeight :soft-kvm-sharing/isEncrypted :soft-kvm-sharing/nodeId])
+    (:invariant "A NodeEndpoint must have a verified SecurityHandshake before accepting session requests.")
+    (:meaning "Validates that mDNS-discovered nodes are authorized to join the KVM network."))
+
+  (class :soft-kvm-sharing/InputDevice
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :soft-kvm-sharing/deviceId)
+    (:required [:soft-kvm-sharing/deviceId :soft-kvm-sharing/deviceType :soft-kvm-sharing/injectionLatencyP99Ms :soft-kvm-sharing/isConnected :soft-kvm-sharing/lastEventAt :soft-kvm-sharing/nodeId])
+    (:invariant "ServiceUnit.serviceManager must match the NodeEndpoint.osPlatform backend.")
+    (:meaning "Ensures that plugins and service units are compatible with the target OS platform."))
+
+  (class :soft-kvm-sharing/SecurityHandshake
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :soft-kvm-sharing/handshakeId)
+    (:required [:soft-kvm-sharing/handshakeId :soft-kvm-sharing/initiatorNodeId :soft-kvm-sharing/responderNodeId :soft-kvm-sharing/tlsVersion :soft-kvm-sharing/establishedAt :soft-kvm-sharing/isVerified :soft-kvm-sharing/nodeId])
+    (:invariant "VideoStream.isEncrypted must be true whenever the associated SecurityHandshake isVerified is true.")
+    (:meaning "Guarantees that all video streams are encrypted in transit."))
+
+  (class :soft-kvm-sharing/ServiceUnit
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :soft-kvm-sharing/unitId)
+    (:required [:soft-kvm-sharing/unitId :soft-kvm-sharing/serviceManager :soft-kvm-sharing/unitName :soft-kvm-sharing/isRunning :soft-kvm-sharing/startedAt :soft-kvm-sharing/nodeId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An OS-level service unit (systemd, launchd, or Windows service) managing the KVM daemon."))
+
+  (relation :soft-kvm-sharing/hostedSession
+    (:from :soft-kvm-sharing/NodeEndpoint)
+    (:to :soft-kvm-sharing/KvmSession)
+    (:foreign-key :soft-kvm-sharing/nodeId))
+
+  (relation :soft-kvm-sharing/attachedStream
+    (:from :soft-kvm-sharing/NodeEndpoint)
+    (:to :soft-kvm-sharing/VideoStream)
+    (:foreign-key :soft-kvm-sharing/nodeId))
+
+  (relation :soft-kvm-sharing/connectedDevice
+    (:from :soft-kvm-sharing/NodeEndpoint)
+    (:to :soft-kvm-sharing/InputDevice)
+    (:foreign-key :soft-kvm-sharing/nodeId))
+
+  (relation :soft-kvm-sharing/negotiatedHandshake
+    (:from :soft-kvm-sharing/NodeEndpoint)
+    (:to :soft-kvm-sharing/SecurityHandshake)
+    (:foreign-key :soft-kvm-sharing/nodeId))
+
+  (relation :soft-kvm-sharing/managedService
+    (:from :soft-kvm-sharing/NodeEndpoint)
+    (:to :soft-kvm-sharing/ServiceUnit)
+    (:foreign-key :soft-kvm-sharing/nodeId))
+
+  (cross-relation :soft-kvm-sharing/softKvmSharingToRepositoryAnchor
+    (:from :soft-kvm-sharing/KvmSession)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :soft-kvm-sharing/repositoryAnchorId))
+
+  (cross-relation :soft-kvm-sharing/softKvmSharingToCanonicalParent
+    (:from :soft-kvm-sharing/KvmSession)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :soft-kvm-sharing/canonicalTargetId))
+
+  (action :soft-kvm-sharing/start-kvm-session
+    (:target :soft-kvm-sharing/KvmSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a new KVM sharing session between the host node and a remote endpoint."))
+
+  (action :soft-kvm-sharing/register-node-endpoint
+    (:target :soft-kvm-sharing/NodeEndpoint)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new machine into the KVM network via mDNS discovery."))
+
+  (action :soft-kvm-sharing/initiate-tls-handshake
+    (:target :soft-kvm-sharing/SecurityHandshake)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Begins a TLS 1.3 handshake between two nodes for encrypted communication."))
+
+  (action :soft-kvm-sharing/deploy-service-unit
+    (:target :soft-kvm-sharing/ServiceUnit)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Installs and starts the KVM daemon as a system service on the target platform."))
+
+  (action :soft-kvm-sharing/attach-video-stream
+    (:target :soft-kvm-sharing/VideoStream)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates and attaches a low-latency video capture pipeline to a node endpoint."))
+
+)
